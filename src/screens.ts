@@ -13,6 +13,7 @@ import {
 } from './state.ts'
 import { setupNoButton } from './noButton.ts'
 import { shimmerAt } from './effects.ts'
+import { logFinalAnswer } from './log.ts'
 
 export type View = { html: string; mount: (root: HTMLElement) => void }
 
@@ -389,6 +390,13 @@ export function screenView(id: ScreenId, ctx: AppCtx): View {
           'screen-confirm'
         ),
         mount(root) {
+          // She's reached the sealed letter — all four answers are set. Log them once.
+          logFinalAnswer({
+            date: c.date ? formatDateLong(c.date) : '(not chosen)',
+            time: c.time ? formatTime(c.time) : '(not chosen)',
+            food: c.food ?? '(not chosen)',
+            activity: c.activity ?? '(not chosen)',
+          })
           const letter = root.querySelector<HTMLElement>('.letter')!
           const recapEl = root.querySelector<HTMLElement>('.recap')!
           ctx.constellation.complete()
